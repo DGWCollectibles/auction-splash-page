@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>DGW Collectibles &amp; Estates</title>
+<meta name="description" content="The future of DGW is coming." />
+<meta name="theme-color" content="#0a0a0c" />
+<meta property="og:title" content="DGW Collectibles &amp; Estates" />
+<meta property="og:description" content="The future of DGW is coming." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --obsidian: #0a0a0c;
+    --obsidian-soft: #111114;
+    --gold-light: #D4BC7D;
+    --gold: #C9A962;
+    --gold-deep: #A68B4B;
+    --ink-100: #f3efe6;
+    --ink-400: #8a857a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--obsidian);
+    color: var(--ink-100);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---- Layered atmosphere ---- */
+
+  /* Slow-breathing gold gradient mesh behind everything */
+  .aura {
+    position: fixed;
+    inset: -25%;
+    z-index: 0;
+    background:
+      radial-gradient(40% 50% at 50% 42%, rgba(201,169,98,0.16), transparent 70%),
+      radial-gradient(30% 35% at 22% 70%, rgba(166,139,75,0.10), transparent 70%),
+      radial-gradient(35% 40% at 78% 30%, rgba(212,188,125,0.10), transparent 70%);
+    filter: blur(8px);
+    animation: auraDrift 22s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes auraDrift {
+    0%   { transform: translate3d(-2%, -1%, 0) scale(1.02); opacity: 0.85; }
+    50%  { transform: translate3d(2%, 1.5%, 0) scale(1.08); opacity: 1; }
+    100% { transform: translate3d(-1%, 2%, 0) scale(1.04); opacity: 0.9; }
+  }
+
+  /* Vignette to focus the center */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(120% 120% at 50% 50%, transparent 45%, rgba(0,0,0,0.55) 100%);
+  }
+
+  /* Canvas particle field */
+  #field {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: block;
+  }
+
+  /* Film grain */
+  .grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grainShift 1.2s steps(3) infinite;
+  }
+  @keyframes grainShift {
+    0%   { transform: translate(0,0); }
+    33%  { transform: translate(-3%, 2%); }
+    66%  { transform: translate(2%, -3%); }
+    100% { transform: translate(0,0); }
+  }
+
+  /* ---- Content ---- */
+  .stage {
+    position: relative;
+    z-index: 4;
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 7vh 24px;
+  }
+
+  /* reveal helper */
+  .rise { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  .go .rise {
+    animation: rise 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+
+  /* Monogram */
+  .monogram {
+    position: relative;
+    width: 92px; height: 92px;
+    margin-bottom: 38px;
+    display: grid;
+    place-items: center;
+  }
+  .monogram .ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,98,0.35);
+  }
+  .monogram .ring::after {
+    content: "";
+    position: absolute; inset: -1px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    border-top-color: var(--gold);
+    border-right-color: rgba(201,169,98,0.25);
+    animation: spin 9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .monogram .letters {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    font-size: clamp(9px, 2.6vw, 11px);
+    letter-spacing: 0.62em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: clamp(26px, 5vh, 46px);
+    padding-left: 0.62em; /* optical balance for tracking */
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: 0.005em;
+    font-size: clamp(34px, 8.4vw, 92px);
+    margin-bottom: clamp(26px, 5vh, 44px);
+    text-wrap: balance;
+  }
+  h1 .line { display: block; }
+  h1 .accent {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 48%, var(--gold-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* gentle sheen sweep */
+    position: relative;
+    /* descenders (g, y) were clipping at the glyph box; pad and compensate */
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
+  }
+  h1 .accent::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,248,230,0.6) 50%, transparent 65%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    mix-blend-mode: screen;
+    opacity: 0;
+  }
+  .go h1 .accent::after {
+    animation: sheen 4.6s ease-in-out 1.4s infinite;
+  }
+  @keyframes sheen {
+    0%, 18% { opacity: 0; transform: translateX(-12%); }
+    30% { opacity: 0.9; }
+    46%, 100% { opacity: 0; transform: translateX(12%); }
+  }
+
+  /* divider */
+  .divider {
+    width: 0; height: 1px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .go .divider {
+    animation: grow 1.6s cubic-bezier(0.22,1,0.36,1) 0.9s forwards;
+  }
+  @keyframes grow { to { width: min(220px, 52vw); } }
+
+  .sub {
+    margin-top: clamp(24px, 4.5vh, 40px);
+    font-size: clamp(12px, 3.4vw, 15px);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--ink-400);
+    max-width: 38ch;
+    line-height: 1.7;
+    text-wrap: balance;
+  }
+  .sub .em { color: #cfc7b6; }
+
+  /* footer */
+  footer {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 4;
+    padding: 22px 24px calc(22px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  footer .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgba(201,169,98,0.85);
+  }
+  footer .meta {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #57534b;
+  }
+  footer .meta a { color: inherit; text-decoration: none; transition: color .3s; }
+  footer .meta a:hover { color: var(--gold); }
+
+  .go footer { animation: rise 1.6s cubic-bezier(0.22,1,0.36,1) 1.5s forwards; opacity: 0; }
+
+  @media (max-width: 480px) {
+    .eyebrow { letter-spacing: 0.42em; }
+    .monogram { width: 76px; height: 76px; margin-bottom: 30px; }
+    .monogram .letters { font-size: 25px; }
+  }
+
+  /* Respect reduced motion: hold everything still and simply visible */
+  @media (prefers-reduced-motion: reduce) {
+    .aura, .grain, .monogram .ring::after, h1 .accent::after { animation: none !important; }
+    .rise { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .divider { width: min(220px, 52vw) !important; animation: none !important; }
+    footer { opacity: 1 !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="aura"></div>
+  <canvas id="field"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <main class="stage" id="stage">
+    <div class="monogram rise" style="animation-delay:.15s">
+      <span class="ring"></span>
+      <span class="letters">DGW</span>
+    </div>
+
+    <p class="eyebrow rise" style="animation-delay:.45s">Collectibles &amp; Estates</p>
+
+    <h1>
+      <span class="line rise" style="animation-delay:.65s">The Future of DGW</span>
+      <span class="accent rise" style="animation-delay:.85s">is Coming</span>
+    </h1>
+
+    <div class="divider"></div>
+
+    <p class="sub rise" style="animation-delay:1.15s">
+      A new standard for premium collectibles and curated estate finds is taking shape.
+    </p>
+  </main>
+
+  <footer>
+    <div class="name">DGW Collectibles &amp; Estates</div>
+    <div class="meta">&copy; 2026 DGW Collectibles, Inc. &middot; All Rights Reserved</div>
+  </footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Trigger staggered reveals
+  requestAnimationFrame(function () {
+    document.body.classList.add('go');
+  });
+
+  if (reduce) return; // no canvas animation for reduced-motion users
+
+  var canvas = document.getElementById('field');
+  var ctx = canvas.getContext('2d');
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var w = 0, h = 0;
+  var particles = [];
+  var pointer = { x: 0.5, y: 0.5, active: false };
+
+  var GOLDS = [
+    [212,188,125],
+    [201,169,98],
+    [166,139,75],
+    [243,239,230]
+  ];
+
+  function resize() {
+    w = canvas.clientWidth = window.innerWidth;
+    h = canvas.clientHeight = window.innerHeight;
+    canvas.width = Math.floor(w * DPR);
+    canvas.height = Math.floor(h * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    build();
+  }
+
+  function build() {
+    // Density scales with screen area, capped for performance on mobile
+    var target = Math.round(Math.min(150, Math.max(46, (w * h) / 13000)));
+    particles = [];
+    for (var i = 0; i < target; i++) particles.push(makeParticle());
+  }
+
+  function makeParticle() {
+    var col = GOLDS[(Math.random() * GOLDS.length) | 0];
+    var depth = Math.random();           // 0 far .. 1 near
+    return {
+      x: Math.random() * w,
+      y: Math.random() * h,
+      z: depth,
+      r: 0.5 + depth * 1.9,              // near = bigger
+      vx: (Math.random() - 0.5) * (0.06 + depth * 0.16),
+      vy: -(0.05 + depth * 0.22) - Math.random() * 0.05, // gentle rise
+      col: col,
+      baseA: 0.12 + depth * 0.5,
+      tw: Math.random() * Math.PI * 2,   // twinkle phase
+      twS: 0.006 + Math.random() * 0.014
+    };
+  }
+
+  var LINK_DIST = 120;
+
+  function step() {
+    ctx.clearRect(0, 0, w, h);
+
+    // soft additive blending for a glowing feel
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+
+      // drift
+      p.x += p.vx;
+      p.y += p.vy;
+      p.tw += p.twS;
+
+      // subtle pointer parallax: nearer particles react more
+      if (pointer.active) {
+        var dx = (pointer.x - 0.5) * 26 * p.z;
+        var dy = (pointer.y - 0.5) * 26 * p.z;
+        p.x += dx * 0.012;
+        p.y += dy * 0.012;
+      }
+
+      // wrap around edges
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+
+      var a = p.baseA * (0.55 + 0.45 * Math.sin(p.tw));
+      var c = p.col;
+
+      // glow halo
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 6);
+      g.addColorStop(0, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')');
+      g.addColorStop(1, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // bright core
+      ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.min(1, a + 0.25) + ')';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // connecting filaments between near neighbours (sparse, elegant)
+    ctx.globalCompositeOperation = 'source-over';
+    for (var m = 0; m < particles.length; m++) {
+      var pm = particles[m];
+      for (var n = m + 1; n < particles.length; n++) {
+        var pn = particles[n];
+        var ddx = pm.x - pn.x, ddy = pm.y - pn.y;
+        var dist = Math.sqrt(ddx * ddx + ddy * ddy);
+        if (dist < LINK_DIST) {
+          var la = (1 - dist / LINK_DIST) * 0.10 * Math.min(pm.z, pn.z);
+          if (la > 0.012) {
+            ctx.strokeStyle = 'rgba(201,169,98,' + la + ')';
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(pm.x, pm.y);
+            ctx.lineTo(pn.x, pn.y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    raf = requestAnimationFrame(step);
+  }
+
+  // pointer / touch parallax
+  function onMove(e) {
+    var t = e.touches ? e.touches[0] : e;
+    pointer.x = t.clientX / w;
+    pointer.y = t.clientY / h;
+    pointer.active = true;
+  }
+  window.addEventListener('mousemove', onMove, { passive: true });
+  window.addEventListener('touchmove', onMove, { passive: true });
+  window.addEventListener('touchend', function () { pointer.active = false; }, { passive: true });
+
+  // pause when tab hidden (battery friendly)
+  var raf = null;
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
+    else if (!raf) { raf = requestAnimationFrame(step); }
+  });
+
+  window.addEventListener('resize', resize);
+  resize();
+  raf = requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
